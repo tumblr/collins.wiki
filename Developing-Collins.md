@@ -111,9 +111,9 @@ Use the sbt/play-activator console. Note: Some tests rely on the migrations scri
     
     (Server started, use Ctrl+D to stop and go back to the console...)
 
-when executing run as above, Collins is launched in development mode. To populate some assets for testing make use of the [populate script](https://github.com/tumblr/collins/blob/master/scripts/populate.sh).
+when executing run as above, Collins is launched in *development* mode. To populate some assets for testing make use of the [populate script](https://github.com/tumblr/collins/blob/master/scripts/populate.sh).
 
-Following basic functionality must be verified
+Following basic functionality *must* be verified for every change
 
 * Creating Assets (both via the populate script, which creates `server node` type asset, and configuration assets which can be created from the gui)
 * Intake
@@ -126,4 +126,18 @@ The last 2 of the tests must be done using the `collins-client` ruby gem
 
 ### Verifying Docker
 
+Most of the devs who work on Collins use OSx as their development platform. Docker isn't natively supported on osx, please refer to the docker documentation for your system. The docker container specification is in [Dockerfile](https://github.com/tumblr/collins/blob/master/Dockerfile)
+
+    docker-machine create collins --driver=virtualbox
+    docker-machine env collins
+    docker build .
+    ➜  collins git:(bhaskar-moar-moar-tests) docker images
+    REPOSITORY          TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
+    <none>              <none>              87287108c131        36 minutes ago      1.319 GB
+    java                7                   ade42d38879d        2 weeks ago         587.4 MB
+
+Note: the container run in production mode and not all the tests above can be accomplished. However please ensure you do the necessary verification.
+
 ### Continous integration
+
+Collins builds are registered on the [docker registry](https://hub.docker.com/r/tumblr/collins/) and use the build infrastructure to generate containers on each commit to master
