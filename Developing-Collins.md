@@ -69,3 +69,11 @@ The following dependencies, need to be verified
 
     "org.jsoup" % "jsoup" % "1.8.2",
     "com.gilt" %% "jerkson" % "0.6.6",
+
+# Setting up you development Environment
+
+## Eclipse
+
+# Building and Testing
+
+# Verifying Docker
