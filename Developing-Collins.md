@@ -86,7 +86,7 @@ You can generate eclipse project and workspace files in sbt/play-activator
 
 Collins is a combined Java and Play application and the `eclipse` command does not set up the source folders for Java files correctly. Ensure `app/src/main/java` is a source folder.
 
-### Building / Testing and Running
+### Building, Testing and Running
 
 Use the sbt/play-activator console. Note: Some tests rely on the migrations script to set up their test data.
 
@@ -110,6 +110,19 @@ Use the sbt/play-activator console. Note: Some tests rely on the migrations scri
     [info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000
     
     (Server started, use Ctrl+D to stop and go back to the console...)
+
+when executing run as above, Collins is launched in development mode. To populate some assets for testing make use of the [populate script](https://github.com/tumblr/collins/blob/master/scripts/populate.sh).
+
+Following basic functionality must be verified
+
+* Creating Assets (both via the populate script, which creates `server node` type asset, and configuration assets which can be created from the gui)
+* Intake
+* Provisioning
+* Deleting an asset
+* Setting of custom attributes
+* Querying assets by attribute
+
+The last 2 of the tests must be done using the `collins-client` ruby gem
 
 ### Verifying Docker
 
