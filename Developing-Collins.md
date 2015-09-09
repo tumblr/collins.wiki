@@ -1,4 +1,4 @@
-# Requirements
+## Requirements
 
 Play is currently at version `2.3.9` requiring the following dependencies
 
@@ -70,10 +70,47 @@ The following dependencies, need to be verified
     "org.jsoup" % "jsoup" % "1.8.2",
     "com.gilt" %% "jerkson" % "0.6.6",
 
-# Setting up you development Environment
+## Coding
 
-## Eclipse
+You can use any tool chain that you prefer for coding. However do not commit the toolchain artifacts into the repo.
 
-# Building and Testing
+### Eclipse
 
-# Verifying Docker
+You can generate eclipse project and workspace files in sbt/play-activator
+
+    ➜  collins git:(bhaskar-moar-moar-tests) ~/Software/play-2.3.9/activator
+    [info] Loading global plugins from /Users/bhaskar/.sbt/0.13/plugins
+    [info] Loading project definition from /Users/bhaskar/workspace/collins/project
+    [info] Set current project to collins (in build file:/Users/bhaskar/workspace/collins/)
+    [collins] $ eclipse with-source=true with-javadoc=true
+
+Collins is a combined Java and Play application and the `eclipse` command does not set up the source folders for Java files correctly. Ensure `app/src/main/java` is a source folder.
+
+### Building / Testing and Running
+
+Use the sbt/play-activator console. Note: Some tests rely on the migrations script to set up their test data.
+
+    [collins] $ clean
+    [success] Total time: 1 s, completed Sep 9, 2015 12:25:31 PM
+    [collins] $ compile
+    [info] Updating {file:/Users/bhaskar/workspace/collins/}collins...
+    [info] Resolving jline#jline;2.12.1 ...
+    [info] Done updating.
+    [info] Compiling 323 Scala sources and 9 Java sources to /Users/bhaskar/workspace/collins/target/scala-2.11/classes...
+    [success] Total time: 70 s, completed Sep 9, 2015 12:26:42 PM
+    [collins] $ test
+    [info] Compiling 46 Scala sources to /Users/bhaskar/workspace/collins/target/scala-2.11/test-classes...
+    ...
+    [info] Passed: Total 383, Failed 0, Errors 0, Passed 383
+    [success] Total time: 70 s, completed Sep 9, 2015 12:28:01 PM
+    [collins] $ run
+    
+    --- (Running the application, auto-reloading is enabled) ---
+    
+    [info] play - Listening for HTTP on /0:0:0:0:0:0:0:0:9000
+    
+    (Server started, use Ctrl+D to stop and go back to the console...)
+
+### Verifying Docker
+
+### Continous integration
