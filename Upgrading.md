@@ -44,4 +44,63 @@ While the new configuration looks more complicated it provides for greater flexi
 
 New configuration [parameter](https://github.com/tumblr/collins/blob/master/conf/reference/provisioner_reference.conf#L33) `checkCommandTimeout` and `commandTimeout` have been added.
 
+### Default Tag Decorator
 
+As part of a naming refactoring change the [valueParser](https://github.com/tumblr/collins/blob/master/conf/reference/tagdecorators_reference.conf#L13) property under tag decorators was changes from `util.views.DelimiterParser` to `collins.util.views.DelimiterParser`. Please update your configuration.
+
+### Better configurability of Actor System
+
+Actor configuration was cleaned up and better defined to provide better configurability of the systems. The configuration used at Tumblr is below. `play.akka.actor` is the configuration for Play framework while `akka.actor` is configuration for Collins internal Akka system. For information on the different actors specified here `background_processor`, `solr_asset_updater`, `solr_asset_log_updater` and `change_queue_processor` please take a look at the developer documentation.
+
+    # play default thread pool
+    # Accessible under play-akka.actor.default-dispatcher
+    play {
+      akka {
+        actor {
+          default-dispatcher = {
+            fork-join-executor {
+              parallelism-factor = 1.0
+              parallelism-max = 24
+            }
+          }
+        }
+      }
+    }
+
+    # Akka system used internally by Collins
+    akka {
+      actor {
+        default-dispatcher = {
+          fork-join-executor {
+            parallelism-factor = 1.0
+            parallelism-max = 24
+          }
+        }
+
+        deployment = {
+          /background-processor = {
+            dispatcher = default-dispatcher
+            router = round-robin
+            nr-of-instances = 128
+          }
+
+          /solr_asset_updater = {
+            dispatcher = default-dispatcher
+            router = round-robin
+            nr-of-instances = 1
+          }
+
+          /solr_asset_log_updater = {
+            dispatcher = default-dispatcher
+            router = round-robin
+            nr-of-instances = 1
+          }
+
+          /change_queue_processor = {
+            dispatcher = default-dispatcher
+            router = round-robin
+            nr-of-instances = 1
+          }
+        }
+      }
+    }
