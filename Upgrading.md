@@ -104,3 +104,19 @@ Actor configuration was cleaned up and better defined to provide better configur
         }
       }
     }
+
+### Asset Log Schema updates
+
+A new field `CREATED_BY` has been added to [ASSET_LOG](https://github.com/tumblr/collins/blob/master/conf/evolutions/collins/13.sql#L5) to keep track of the account creating the log. This field is exposed in the log view in the GUI and the ruby client API.
+
+### Better Configurability of Caching system
+
+Collins can be configured to use either `GuavaCache` or `Hazelcast` based caches for domain objects. Hazelcast is recommended for used in a clustered deployment (HA) of Collins, and GuavaCache for standalone (single instance) deployment. 
+
+Additional configuration options for Cache performance have been exposed to the user. For instance when using Guava Cache the `specification` property can be used to configure its behavior as below. For a full list of options available please see documentation for `GuavaCacheBuilder`
+
+
+	cache {
+	  enabled=true
+	  specification="maximumSize=10000,expireAfterWrite=10s,recordStats"
+	}
