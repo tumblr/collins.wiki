@@ -2,6 +2,7 @@ Welcome to the Collins documentation wiki. Contents on this wiki are for develop
 
 * [[Developing Collins|Developing-Collins]]
 * [[Upgrading|upgrading]]
+* [[Caching|caching]]
 * [[Callback Architecture|callbacks]]
 * [[Search Architecture|search]]
 * [[Firehose Architecture|firehose]]
