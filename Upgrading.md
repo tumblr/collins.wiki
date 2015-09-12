@@ -40,3 +40,8 @@ by
 
 While the new configuration looks more complicated it provides for greater flexibility. The script element is written in Javascript and requires the implementation of 2 functions `isEnabled` and `getUrl` which are passed in a JSON object representing an Asset. This allows for monitoring frames to be defined for Asset of types other than `SERVER_NODE`. For an additional example please take a look at the [views_reference.conf](https://github.com/tumblr/collins/blob/master/conf/reference/views_reference.conf)
 
+### Provisioner Configuration
+
+New configuration [parameter](https://github.com/tumblr/collins/blob/master/conf/reference/provisioner_reference.conf#L33) `checkCommandTimeout` and `commandTimeout` have been added.
+
+
